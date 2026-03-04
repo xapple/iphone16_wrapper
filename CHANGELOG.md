@@ -1,3 +1,7 @@
+## 1.0.2
+
+* Update installation instructions to use git dependency.
+
 ## 1.0.1
 
 * Fix repository URLs in pubspec.yaml.
