@@ -1,0 +1,238 @@
+import 'package:flutter/material.dart';
+
+/// Wraps a child widget in a realistic iPhone 16 Pro device frame.
+///
+/// Designed for web and desktop previews. Displays a photo-realistic
+/// PNG frame overlay with a status bar, on a subtle checkered background.
+///
+/// Example:
+/// ```dart
+/// IPhone16Wrapper(
+///   child: MyApp(),
+/// )
+/// ```
+class IPhone16Wrapper extends StatefulWidget {
+  /// The widget to display inside the device frame.
+  final Widget child;
+
+  /// Whether the wrapper starts enabled. Defaults to `true`.
+  final bool enabled;
+
+  /// Background color behind the checkered pattern.
+  /// Defaults to a dark grey.
+  final Color backgroundColor;
+
+  const IPhone16Wrapper({
+    super.key,
+    required this.child,
+    this.enabled = true,
+    this.backgroundColor = const Color(0xFF1A1A1A),
+  });
+
+  @override
+  State<IPhone16Wrapper> createState() => _IPhone16WrapperState();
+}
+
+class _IPhone16WrapperState extends State<IPhone16Wrapper> {
+  late bool _enabled;
+
+  // iPhone 16 Pro logical dimensions.
+  static const double _screenWidth = 393;
+  static const double _screenHeight = 852;
+  static const double _borderWidth = 12;
+  static const double _frameWidth = _screenWidth + _borderWidth * 2; // 417
+  static const double _frameHeight = _screenHeight + _borderWidth * 2; // 876
+  static const double _cornerRadius = 70;
+  static const double _statusBarHeight = 54;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = widget.enabled;
+  }
+
+  @override
+  void didUpdateWidget(IPhone16Wrapper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.enabled != widget.enabled) {
+      _enabled = widget.enabled;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_enabled) return widget.child;
+
+    // Disable frame on small screens (mobile devices).
+    final screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth < _frameWidth + 40) return widget.child;
+
+    return Material(
+      color: widget.backgroundColor,
+      child: Stack(
+        children: [
+          // Checkered background.
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _GridPatternPainter(
+                color: Colors.white.withValues(alpha: 0.03),
+              ),
+            ),
+          ),
+
+          // Centered device frame.
+          Center(
+            child: FittedBox(
+              fit: BoxFit.contain,
+              child: SizedBox(
+                width: _frameWidth,
+                height: _frameHeight,
+                child: Stack(
+                  children: [
+                    // App content clipped to screen area.
+                    Positioned(
+                      left: _borderWidth,
+                      top: _borderWidth,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(_cornerRadius),
+                        child: SizedBox(
+                          width: _screenWidth,
+                          height: _screenHeight,
+                          child: MediaQuery(
+                            data: const MediaQueryData(
+                              size: Size(_screenWidth, _screenHeight),
+                              devicePixelRatio: 3.0,
+                              padding: EdgeInsets.only(top: _statusBarHeight),
+                            ),
+                            child: widget.child,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Status bar overlay.
+                    Positioned(
+                      left: _borderWidth,
+                      top: _borderWidth + 5,
+                      right: _borderWidth,
+                      height: 59,
+                      child: IgnorePointer(child: _buildStatusBar()),
+                    ),
+
+                    // PNG frame overlay.
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: Image.asset(
+                          'assets/images/iphone16pro_black.png',
+                          package: 'iphone16_wrapper',
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Bottom toolbar.
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 24,
+            child: _buildToolbar(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatusBar() {
+    const double iconHeight = 28.0;
+    const double iconTop = 22.0;
+
+    return Stack(
+      children: [
+        Positioned(
+          top: iconTop,
+          left: 42,
+          child: Image.asset(
+            'assets/images/iphone_status_bar_black_left.png',
+            package: 'iphone16_wrapper',
+            height: iconHeight,
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+        Positioned(
+          top: iconTop,
+          right: 32,
+          child: Image.asset(
+            'assets/images/iphone_status_bar_black_right.png',
+            package: 'iphone16_wrapper',
+            height: iconHeight,
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildToolbar() {
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: const Color(0xFF2A2A2A),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.08),
+          ),
+        ),
+        child: TextButton.icon(
+          onPressed: () => setState(() => _enabled = false),
+          icon: const Icon(Icons.close, size: 14, color: Colors.white70),
+          label: const Text(
+            'Remove frame',
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            minimumSize: Size.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Paints a subtle grid pattern.
+class _GridPatternPainter extends CustomPainter {
+  final Color color;
+
+  _GridPatternPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+
+    const spacing = 30.0;
+
+    for (double x = 0; x < size.width; x += spacing) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (double y = 0; y < size.height; y += spacing) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GridPatternPainter oldDelegate) =>
+      color != oldDelegate.color;
+}

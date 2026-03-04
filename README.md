@@ -1,6 +1,12 @@
-# Device Wrapper
+# iPhone 16 Wrapper
 
-A Flutter package to wrap pages with realistic iPhone 16 Pro frames. Features status bar and dynamic island
+A Flutter package to wrap pages with a realistic iPhone 16 Pro frame. Features status bar and dynamic island. Auto-deactivates on mobile devices.
+
+Inspired by [device_wrapper](https://github.com/naenmad/device_wrapper).
+
+## Screenshot
+
+Link to screenshot.
 
 ## Installation
 
@@ -8,7 +14,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  iphone16_wrapper: ^1.0.0
+  iphone16_wrapper: ^0.1.0
 ```
 
 Then run:
@@ -19,16 +25,16 @@ flutter pub get
 
 ## Usage
 
-Wrap your MaterialApp with `iPhoneWrapper` for web preview:
+Wrap your app with `IPhone16Wrapper`:
 
 ```dart
-import 'package:device_wrapper/device_wrapper.dart';
+import 'package:iphone16_wrapper/iphone16_wrapper.dart';
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: iPhoneWrapper(
+      home: IPhone16Wrapper(
         child: MyHomePage(),
       ),
     );

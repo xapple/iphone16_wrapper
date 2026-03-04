@@ -1,11 +1,20 @@
 name: iphone16_wrapper
-description: "A new Flutter package project."
-version: 0.0.1
-homepage:
+description: Wrap any Flutter widget in a realistic iPhone 16 Pro device frame for web and desktop previews.
+version: 0.1.0
+homepage: https://github.com/naenmad/iphone16_wrapper
+repository: https://github.com/naenmad/iphone16_wrapper
+issue_tracker: https://github.com/naenmad/iphone16_wrapper/issues
+
+topics:
+  - ui
+  - device-preview
+  - iphone
+  - simulator
+  - wrapper
 
 environment:
   sdk: ^3.11.0
-  flutter: ">=1.17.0"
+  flutter: ">=3.0.0"
 
 dependencies:
   flutter:
@@ -16,14 +25,8 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
   assets:
     - assets/images/iphone_status_bar_black_left.png
     - assets/images/iphone_status_bar_black_right.png
-    - assets/images/iphone_status_bar_white_left.png
-    - assets/images/iphone_status_bar_white_right.png
     - assets/images/iphone16pro_black.png
