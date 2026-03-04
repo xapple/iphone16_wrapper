@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Wraps a child widget in a realistic iPhone 16 Pro device frame.
 ///
@@ -22,11 +23,16 @@ class IPhone16Wrapper extends StatefulWidget {
   /// Defaults to a dark grey.
   final Color backgroundColor;
 
+  /// Optional URL text to display in a Safari-style address bar
+  /// at the bottom of the screen. When `null`, no URL bar is shown.
+  final String? urlBar;
+
   const IPhone16Wrapper({
     super.key,
     required this.child,
     this.enabled = true,
     this.backgroundColor = const Color(0xFF1A1A1A),
+    this.urlBar,
   });
 
   @override
@@ -119,6 +125,15 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
                       child: IgnorePointer(child: _buildStatusBar()),
                     ),
 
+                    // URL bar overlay.
+                    if (widget.urlBar != null)
+                      Positioned(
+                        left: _borderWidth,
+                        right: _borderWidth,
+                        bottom: _borderWidth + 20,
+                        child: IgnorePointer(child: _buildUrlBar()),
+                      ),
+
                     // PNG frame overlay.
                     Positioned.fill(
                       child: IgnorePointer(
@@ -177,6 +192,42 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
             fit: BoxFit.fitHeight,
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _buildUrlBar() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Spacer(),
+        Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE8E8ED),
+            borderRadius: BorderRadius.circular(17),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 8,
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            widget.urlBar!,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF5A5A5E),
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const Spacer(),
       ],
     );
   }

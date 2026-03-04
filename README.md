@@ -1,6 +1,6 @@
 # iPhone 16 Wrapper
 
-A Flutter package to wrap pages with a realistic iPhone 16 Pro frame. Features status bar and dynamic island. Auto-deactivates on mobile devices. Status bar will become white when dark mode is enabled.
+A Flutter package to wrap pages with a realistic iPhone 16 Pro frame. Features a status bar and the dynamic island. Auto-deactivates on mobile devices. The status bar will become white when dark mode is enabled. Supports an iOS 26-like URL bar similar to the one shown in Safari.
 
 Inspired by [device_wrapper](https://github.com/naenmad/device_wrapper).
 

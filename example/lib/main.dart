@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: IPhone16Wrapper(
+        urlBar: 'example.com',
         child: Scaffold(
           body: ListView.builder(
             itemCount: 30,
