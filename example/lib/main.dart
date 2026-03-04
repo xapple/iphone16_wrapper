@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
             itemBuilder: (context, index) => ListTile(
               leading: CircleAvatar(child: Text('${index + 1}')),
               title: Text('Item ${index + 1}'),
-              subtitle: const Text('Tap to interact'),
+              subtitle: const Text('Tap to interact with this list item and see more details'),
             ),
           ),
           floatingActionButton: FloatingActionButton(
