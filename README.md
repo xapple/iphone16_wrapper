@@ -14,7 +14,10 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  iphone16_wrapper: ^1.0.0
+  iphone16_wrapper:
+    git:
+      url: https://github.com/xapple/iphone16_wrapper.git
+      ref: v1.0.1
 ```
 
 Then run:
