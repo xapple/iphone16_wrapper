@@ -151,9 +151,8 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
     const double iconHeight = 28.0;
     const double iconTop = 22.0;
 
-    // Use white icons on dark backgrounds, black icons on light.
-    final isDark =
-        MediaQuery.of(context).platformBrightness == Brightness.dark;
+    // Use white icons on dark themes, black icons on light.
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final prefix = isDark ? 'white' : 'black';
 
     return Stack(
