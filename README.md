@@ -14,7 +14,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  iphone16_wrapper: ^0.1.0
+  iphone16_wrapper: ^1.0.0
 ```
 
 Then run:
