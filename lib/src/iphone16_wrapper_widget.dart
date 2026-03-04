@@ -151,13 +151,18 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
     const double iconHeight = 28.0;
     const double iconTop = 22.0;
 
+    // Use white icons on dark backgrounds, black icons on light.
+    final isDark =
+        MediaQuery.of(context).platformBrightness == Brightness.dark;
+    final prefix = isDark ? 'white' : 'black';
+
     return Stack(
       children: [
         Positioned(
           top: iconTop,
           left: 42,
           child: Image.asset(
-            'assets/images/iphone_status_bar_black_left.png',
+            'assets/images/iphone_status_bar_${prefix}_left.png',
             package: 'iphone16_wrapper',
             height: iconHeight,
             fit: BoxFit.fitHeight,
@@ -167,7 +172,7 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
           top: iconTop,
           right: 32,
           child: Image.asset(
-            'assets/images/iphone_status_bar_black_right.png',
+            'assets/images/iphone_status_bar_${prefix}_right.png',
             package: 'iphone16_wrapper',
             height: iconHeight,
             fit: BoxFit.fitHeight,
