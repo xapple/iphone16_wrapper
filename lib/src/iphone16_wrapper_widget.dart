@@ -42,6 +42,11 @@ class IPhone16Wrapper extends StatefulWidget {
 class _IPhone16WrapperState extends State<IPhone16Wrapper> {
   late bool _enabled;
 
+  /// Whether the child content is ready to be shown. Deferred by one frame
+  /// so the FittedBox is laid out before any focusable children exist —
+  /// prevents a Flutter web crash where focus traversal runs before layout.
+  bool _childReady = false;
+
   // iPhone 16 Pro logical dimensions.
   static const double _screenWidth = 393;
   static const double _screenHeight = 852;
@@ -55,6 +60,9 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
   void initState() {
     super.initState();
     _enabled = widget.enabled;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setState(() => _childReady = true);
+    });
   }
 
   @override
@@ -110,7 +118,9 @@ class _IPhone16WrapperState extends State<IPhone16Wrapper> {
                               devicePixelRatio: 3.0,
                               padding: EdgeInsets.only(top: _statusBarHeight),
                             ),
-                            child: widget.child,
+                            child: _childReady
+                              ? widget.child
+                              : const SizedBox.shrink(),
                           ),
                         ),
                       ),
